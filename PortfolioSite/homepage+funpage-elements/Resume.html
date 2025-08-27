@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Sample Programmer</title>
+    <link rel="stylesheet" href="../main.css">
+    <style>
+        .resume-table {
+            width: 80%;
+            margin: 40px auto;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+        .resume-table th, .resume-table td {
+            border: 1px solid #ccc;
+            padding: 12px 18px;
+            text-align: left;
+        }
+        .resume-table th {
+            background: #f4f4f4;
+            font-weight: bold;
+        }
+        .resume-title {
+            text-align: center;
+            margin-top: 48px;
+            color: #333;
+        }
+    </style>
+</head>
+<body class="homepage-bg">
+    <h1 class="resume-title">Resume Form</h1>
+    <form class="resume-table" style="width:80%;margin:40px auto;">
+        <table style="width:100%;border-collapse:collapse;">
+            <tr>
+                <th>Name</th>
+                <td><input type="text" name="name" required></td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td><input type="email" name="email" required></td>
+            </tr>
+            <tr>
+                <th>Phone</th>
+                <td><input type="tel" name="phone"></td>
+            </tr>
+            <tr>
+                <th>Skills</th>
+                <td><input type="text" name="skills" placeholder="e.g. HTML, CSS, JavaScript"></td>
+            </tr>
+            <tr>
+                <th>Experience</th>
+                <td><textarea name="experience" rows="4" placeholder="Describe your experience"></textarea></td>
+            </tr>
+            <tr>
+                <th>Education</th>
+                <td><input type="text" name="education" placeholder="e.g. B.S. in Computer Science"></td>
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align:center;padding-top:16px;">
+                    <button type="submit">Submit</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+</body>
+<script>
+document.querySelector('form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    window.location.href = '../homepage+funpage-elements/homePage.html';
+});
+</script>
+</html>

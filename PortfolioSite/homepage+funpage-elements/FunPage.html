@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+    <link rel="stylesheet" href="../main.css">
+    <div style="text-align:center;margin-top:60px;">
+        <p style="font-size:1.2em;">I don't know what to put here so just click the button below and see how high you can get the number in 30 seconds!</p>
+        <button id="game-btn" class="btn-Fun">Play the game!</button>
+    <div id="score-display" style="margin-top:16px;"></div>
+    </div>
+    <script>
+    let score = 0;
+    let timer = null;
+    let gameActive = false;
+    const btn = document.getElementById('game-btn');
+    const scoreDiv = document.getElementById('score-display');
+
+    function updateScoreDisplay(final = false) {
+        if (final) {
+            scoreDiv.innerHTML = `<div style="font-size:2em;">${score}</div><div style="font-size:1em;">score</div>`;
+        } else {
+            scoreDiv.innerHTML = `<div style="font-size:2em;">${score}</div>`;
+        }
+    }
+
+    function endGame() {
+        btn.style.display = 'none';
+        updateScoreDisplay(true);
+    }
+
+    btn.addEventListener('click', function() {
+        if (!gameActive) {
+            gameActive = true;
+            score = 0;
+            updateScoreDisplay();
+            btn.textContent = 'Click me!';
+            timer = setTimeout(endGame, 30000);
+        }
+        score++;
+        updateScoreDisplay();
+    });
+    </script>
+</body>
+</html>
